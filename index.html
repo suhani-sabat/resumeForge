@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>ResumeForge✨</title>
+
+    <meta
+        name="description"
+        content="ResumeForge is an AI-powered resume builder with ATS scoring, live preview, templates, PDF export, and automatic resume generation."
+    >
+
+    <meta
+        name="keywords"
+        content="resume builder, ATS resume, AI resume builder, resume generator, PDF resume"
+    >
+
+    <meta name="author" content="Suhani Sabat">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="top-bar">
+        <div class="brand">
+            <div class="logo">R</div>
+            <h1>Resume<span style="color: #7C3AED;">Forge</span></h1>
+        </div>
+
+        <nav class="nav-bar">
+            <a href="#" target="_blank">Builder</a>
+            <a href="#" target="_blank">Templates</a>
+            <a href="#" target="_blank">ATS Check</a>
+            <a href="#" target="_blank">AI Powered</a>
+            <button type="button" class="export-btn">
+                Export PDF
+            </button>
+        </nav>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+
+        <!-- LEFT PANEL -->
+        <section class="form-panel">
+
+            <!-- PROGRESS -->
+            <section class="progress-container">
+                <div class="progress-header">
+                    <img src="" alt="Fill Details Icon">
+                    <h2>Fill Your Details</h2>
+                </div>
+
+                <label for="completion">
+                    Profile Completion
+                </label>
+
+                <progress
+                    id="completion"
+                    value="0"
+                    max="100"
+                ></progress>
+
+                <span id="completion-text">0%</span>
+            </section>
+
+            <!-- FORM -->
+            <form id="resume-form">
+
+                <!-- PERSONAL INFO -->
+                <section class="personal-info">
+                    <div class="section-title">
+                        <img src="" alt="Personal Info Icon">
+                        <h3>PERSONAL INFO</h3>
+                    </div>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your name"
+                    >
+
+                    <div class="contact-row">
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                        >
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                        >
+                    </div>
+                </section>
+
+                <!-- PROFILE SUMMARY -->
+                <section class="profile-summary">
+                    <div class="section-title">
+                        <img src="" alt="Summary Icon">
+                        <h3>PROFILE SUMMARY</h3>
+                    </div>
+
+                    <textarea
+                        id="summary"
+                        name="summary"
+                        rows="4"
+                        placeholder="Describe yourself..."
+                    ></textarea>
+
+                    <button
+                        type="button"
+                        class="generate-ai"
+                    >
+                        <img src="" alt="magic-pen">
+                        Generate with AI
+                    </button>
+                </section>
+
+                <!-- SKILLS -->
+                <section class="skills">
+                    <div class="section-title">
+                        <img src="" alt="Skills Icon">
+                        <h3>SKILLS</h3>
+                    </div>
+
+                    <input
+                        type="text"
+                        id="skill-input"
+                        placeholder="Type a skill and press Enter..."
+                    >
+
+                    <div id="skill-tags"></div>
+                </section>
+
+                <!-- EXPERIENCE -->
+                <section class="experience">
+                    <div class="section-title">
+                        <img src="" alt="Experience Icon">
+                        <h3>EXPERIENCE</h3>
+                    </div>
+
+                    <div id="experience-list">
+                        <div class="experience-item">
+                            <input
+                                type="text"
+                                class="job-title"
+                                placeholder="Job Title"
+                            >
+
+                            <textarea
+                                class="job-description"
+                                rows="3"
+                                placeholder="Describe what you did..."
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="add-experience"
+                        class="add-btn"
+                    >
+                        + Add Experience
+                    </button>
+
+                    <button
+                        type="button"
+                        class="generate-ai"
+                    >
+                        <img src="" alt="magic-pen">
+                        Rewrite with AI — Make ATS Ready
+                    </button>
+                </section>
+
+                <!-- EDUCATION -->
+                <section class="education">
+                    <div class="section-title">
+                        <img src="" alt="Education Icon">
+                        <h3>EDUCATION</h3>
+                    </div>
+
+                    <div id="education-list">
+                        <div class="education-item">
+                            <input
+                                type="text"
+                                class="institution"
+                                placeholder="Institution Name"
+                            >
+
+                            <input
+                                type="text"
+                                class="degree"
+                                placeholder="Degree / Course"
+                            >
+
+                            <input
+                                type="text"
+                                class="duration"
+                                placeholder="2024 - 2028"
+                            >
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="add-education"
+                        class="add-btn"
+                    >
+                        + Add Education
+                    </button>
+                </section>
+
+                <!-- PROJECTS -->
+                <section class="projects">
+                    <div class="section-title">
+                        <img src="" alt="Projects Icon">
+                        <h3>PROJECTS</h3>
+                    </div>
+
+                    <input
+                        type="text"
+                        placeholder="Project Name"
+                    >
+
+                    <textarea
+                        rows="3"
+                        placeholder="Project Description"
+                    ></textarea>
+
+                    <input
+                        type="url"
+                        placeholder="GitHub Repository Link"
+                    >
+                </section>
+            
+            </form>
+        </section>
+
+        <!-- RIGHT PANEL -->
+        <aside class="preview-panel">
+            <section class="live-preview">
+                <h2>LIVE PREVIEW</h2>
+
+                <div class="template-buttons">
+                    <button
+                        type="button"
+                        class="template"
+                    >
+                        MODERN
+                    </button>
+
+                    <button
+                        type="button"
+                        class="template"
+                    >
+                        MINIMAL
+                    </button>
+
+                    <button
+                        type="button"
+                        class="template"
+                    >
+                        CLASSIC
+                    </button>
+                </div>
+
+                <div id="resume-preview">
+
+                    <!-- Resume generated by JS -->
+
+                </div>
+            </section>
+        </aside>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>✓ Saved Automatically</p>
+
+        <button
+            type="reset"
+            form="resume-form"
+            class="footer-btn"
+        >
+            Clear Form
+        </button>
+
+        <button
+            type="button"
+            id="ats-score"
+            class="footer-btn"
+        >
+            ATS Score
+        </button>
+
+        <button
+            type="button"
+            id="download-pdf"
+            class="footer-btn"
+        >
+            Download PDF
+        </button>
+    </footer>
+
+</body>
+</html>
+
